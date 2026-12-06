@@ -1,0 +1,50 @@
+name: verify-cinema-kinetic
+
+# 이 파일은 도구 키트와 함께 배포되는 CI 정의입니다.
+#   활성화: .github/workflows/verify-cinema-kinetic.yml 로 복사해 푸시하면 됩니다
+#   (GitHub App 연결에 'Workflows' 쓰기 권한이 필요해, 권한이 없으면 복사커밋만 거부됩니다)
+# 시네마 키네틱 영상·스토리보드·키트가 바뀔 때만 돈다.
+on:
+  push:
+    paths:
+      - "tools/cinema-kinetic-harness/**"
+      - "assets/video/fiu-25th-cinema-kinetic*"
+      - ".github/workflows/verify-cinema-kinetic.yml"
+  pull_request:
+    paths:
+      - "tools/cinema-kinetic-harness/**"
+      - "assets/video/fiu-25th-cinema-kinetic*"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: ffprobe 6항목 · 스크립트 문법
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: ffmpeg 준비 확인
+        run: ffprobe -version | head -1
+
+      - name: 빌드 스크립트 문법 검사
+        run: python3 -m py_compile tools/cinema-kinetic-harness/scripts/build_cinema_kinetic.py
+
+      - name: 탑재 영상 검증 (verify_cinema_kinetic.py)
+        run: |
+          python3 tools/cinema-kinetic-harness/tests/verify_cinema_kinetic.py \
+            --video assets/video/fiu-25th-cinema-kinetic-720p.mp4 \
+            --spec tools/cinema-kinetic-harness/presets/fiu-25th.json | tee verify.log
+
+      - name: 결과 요약
+        if: always()
+        run: |
+          {
+            echo "### cinema-kinetic verify"
+            echo '```'
+            cat verify.log 2>/dev/null || echo "(no log)"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"

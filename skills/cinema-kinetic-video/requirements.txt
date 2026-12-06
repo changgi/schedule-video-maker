@@ -1,0 +1,3 @@
+# cinema-kinetic-video — 렌더 의존성 (ffmpeg/ffprobe 별도 설치)
+edge-tts>=6.1.9
+Pillow>=10.0.0

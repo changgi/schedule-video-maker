@@ -1,0 +1,37 @@
+{
+  "title": "숫자로 보는 FIU 25주년 — 시네마 키네틱",
+  "voice": "ko-KR-HyunsuMultilingualNeural",
+  "total_duration": 51.0,
+  "bgm": "downloads/fiu-documentary-score.mp3",
+  "opening_clips": [
+    {"path": "downloads/kofiu-scene1-v3.mp4", "ss": 1.0, "dur": 4.5},
+    {"path": "downloads/kofiu-scene2-seoul-clean.mp4", "ss": 0.5, "dur": 4.0}
+  ],
+  "mid_clips": [
+    {"path": "downloads/kofiu-scene3.mp4", "ss": 0.5, "dur": 14.0},
+    {"path": "downloads/kofiu-scene1-v3.mp4", "ss": 5.5, "dur": 8.0},
+    {"path": "downloads/kofiu-scene2-seoul-clean.mp4", "ss": 0.8, "dur": 6.7}
+  ],
+  "closing_clips": [
+    {"path": "downloads/kofiu-scene3.mp4", "ss": 1.5, "dur": 3.8},
+    {"path": "downloads/kofiu-scene5-plaque.mp4", "ss": 0.5, "dur": 10.0, "vf": "crop=1120:630:80:0,scale=1280:720,tpad=stop_mode=clone:stop_duration=2.0,trim=0:10.0,setpts=PTS-STARTPTS"}
+  ],
+  "overlay_window": {"start": 8.5, "duration": 28.7},
+  "cards": [
+    {"start": 0.0, "end": 2.2, "pill": "설립 25주년 · 가상자산 의심거래보고(STR)", "top_label": "가상자산", "main_text": "의심거래 보고", "main_size": 84, "main_color": "gold"},
+    {"start": 2.2, "end": 4.8, "pill": "설립 25주년 · 가상자산 의심거래보고(STR)", "top_label": "2021년 199건에서", "main_text": "62,055건", "count_from": 199, "count_to": 62055, "count_fmt": "{val:,}건으로", "count_sec": 1.8, "main_size": 128, "main_color": "white", "sub_label": "2025년 기준", "sub_color": "sky"},
+    {"start": 4.8, "end": 10.0, "pill": "설립 25주년 · 가상자산 의심거래보고(STR)", "top_label": "불과 4년 만에", "main_text": "312배", "count_from": 0, "count_to": 312, "count_fmt": "{val}배", "count_sec": 1.4, "main_size": 172, "main_color": "gold", "sub_label": "폭증했습니다"},
+    {"start": 10.0, "end": 13.4, "pill": "설립 25주년 · 현장의 규모와 무게", "top_label": "전체 누적 의심거래보고", "main_text": "1,333,391건", "count_from": 0, "count_to": 1333391, "count_fmt": "{val:,}건", "count_sec": 1.8, "main_size": 118, "main_color": "white", "sub_label": "방대한 금융·가상자산 거래 데이터", "sub_color": "sky"},
+    {"start": 13.4, "end": 15.7, "pill": "설립 25주년 · 현장의 규모와 무게", "top_label": "이 모든 보고를 살피는 인력", "main_text": "단 43명", "count_from": 0, "count_to": 43, "count_fmt": "단 {val}명", "count_sec": 0.9, "main_size": 152, "main_color": "gold"},
+    {"start": 15.7, "end": 18.0, "pill": "설립 25주년 · 현장의 규모와 무게", "top_label": "건당 평균 심사 소요 기간", "main_text": "평균 5개월", "main_size": 136, "main_color": "white", "sub_label": "AI 전환이 필요한 이유입니다", "sub_color": "sky"},
+    {"start": 18.0, "end": 23.2, "pill": "2027 AI 투자 · 2028 FATF 제5차 평가", "top_label": "2027년 AI·가상자산 추적 예산", "main_text": "100억 원", "count_from": 0, "count_to": 100, "count_fmt": "{val}억 원", "count_sec": 1.5, "main_size": 144, "main_color": "sky", "sub_label": "AI 분석 고도화 81억 + 가상자산 추적 19억"},
+    {"start": 23.2, "end": 28.7, "pill": "2027 AI 투자 · 2028 FATF 제5차 평가", "top_label": "2028년 FATF 제5차 상호평가 대비", "main_text": "위험기반 감독(RBA)", "main_size": 92, "main_color": "white", "sub_label": "고도화 · 고위험 분야 집중관리", "sub_color": "gold"}
+  ],
+  "narrations": [
+    {"at": 0.4, "narration": "2001년 출범한 금융정보분석원, 어느덧 설립 25주년을 맞았습니다."},
+    {"at": 8.7, "narration": "최근 4년 사이, 가상자산 의심거래 보고는 199건에서 6만 2천여 건으로 312배 폭증했습니다."},
+    {"at": 18.7, "narration": "누적 보고 백삼십삼만여 건을 마흔세 명의 인력이 평균 다섯 달에 걸쳐 살피고 있습니다."},
+    {"at": 26.7, "narration": "그래서 2027년 에이아이 추적 예산 백억 원이 투입되고, 2028년 에프에이티에프 평가에 맞춰 위험기반 감독이 고도화됩니다."},
+    {"at": 37.8, "narration": "반부패와 자금세탁을 막는 금융정보분석원의 다음 25년, 에이아이와 함께 열어가겠습니다."}
+  ]
+}

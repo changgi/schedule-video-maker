@@ -24,8 +24,38 @@
 │   ├── 01_january/{photos,videos}/
 │   ├── 02_february/…
 │   └── …
+├── skills/
+│   └── cinema-kinetic-video/   # 🎬 시네마 키네틱 영상 제작 키트 (아래 설명)
 └── output.mp4         # 생성 결과 (기본값)
 ```
+
+## 🎬 시네마 키네틱 영상 제작 키트 — `skills/cinema-kinetic-video/`
+
+일정 낭독형(`video_maker.py`)과 별개로, **계속 흐르는 시네마 B-roll 위에 큰 숫자·문장을 얹는** 데이터 브리핑 영상 키트를 함께 넣었습니다.
+「숫자로 보는 FIU 25주년」 51초 영상을 실제로 낳은 파이프라인 그대로입니다(1280×720 · 30fps · H.264/AAC · faststart).
+
+| 파일 | 역할 |
+|---|---|
+| `SKILL.md` | `cinema-kinetic-video` 스킬 — 5원칙·사용법·스토리보드 스펙 필드 |
+| `scripts/build_cinema_kinetic.py` | JSON 스토리보드 → MP4. `--assets-root`로 상대 경로를 풀고, 한글 폰트를 `fonts/`·OS 기본값에서 찾는다 |
+| `presets/fiu-25th.json` | 실제 방송용 최종 레시피(51초 · 카드 8장 · 낭독 5줄) |
+| `tests/verify_cinema_kinetic.py` | ffprobe 6항목 검증(스트림·1280×720·H.264·AAC 스테레오·길이 ±0.5초) |
+| `ci/verify-cinema-kinetic.yml` | GitHub Actions 정의 — `.github/workflows/`로 복사하면 켜진다 |
+
+```bash
+python3 -m pip install -r skills/cinema-kinetic-video/requirements.txt   # edge-tts · Pillow (+ ffmpeg)
+
+python3 skills/cinema-kinetic-video/scripts/build_cinema_kinetic.py \
+  --spec skills/cinema-kinetic-video/presets/fiu-25th.json \
+  --assets-root . --out output_cinema.mp4
+
+python3 skills/cinema-kinetic-video/tests/verify_cinema_kinetic.py \
+  --video output_cinema.mp4 --spec skills/cinema-kinetic-video/presets/fiu-25th.json
+```
+
+새 영상은 `presets/fiu-25th.json` 을 복사해 `title` · `cards` · `narrations` · `total_duration` 만 바꾸면 됩니다.
+일정 영상에 쓰는 클립을 `mid_clips` 로 넣으면 같은 소재로 “숫자로 말하는” 버전을 한 번 더 뽑을 수 있습니다.
+
 
 ## 요구 사항
 
@@ -90,6 +120,7 @@ python video_maker.py -s schedule.json -o output.mp4
 - 기관·교육과정 **연간 일정 홍보 영상**
 - 강의 오프닝의 월별 커리큘럼 소개
 - 이벤트 캘린더를 카라오케 자막으로 읽어주는 짧은 SNS 영상(9:16은 `OUT_W/OUT_H` 조정)
+- **숫자·성과 브리핑** — `skills/cinema-kinetic-video/` 로 같은 소재를 시네마 키네틱 버전으로(오프닝 필름·데이터 카드·클로징)
 
 ## 보안
 
