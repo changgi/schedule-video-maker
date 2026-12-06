@@ -13,6 +13,7 @@ skills/cinema-kinetic-video/
 ├── requirements.txt                ← edge-tts, Pillow, numpy (+ librosa 선택, ffmpeg 별도)
 ├── scripts/build_cinema_kinetic.py ← JSON 스토리보드 → MP4 (--assets-root · --beat-sync · OS별 폰트 탐색)
 ├── scripts/beat_snap.py            ← BGM 온셋 검출(librosa → numpy+ffmpeg 폴백) · ±0.35s 컷 스냅 · --self-test
+├── scripts/srt_export.py           ← `--export-srt` 용 — 낭독 구간 실측 길이로 .srt(UTF-8 BOM) 생성
 ├── presets/fiu-25th.json           ← 실제 사용한 51초 최종 레시피
 ├── presets/song-changgi.json       ← v2.0 참고 레시피(필름룩 + 모션 4종 + 비트싱크, 44초)
 ├── tests/verify_cinema_kinetic.py  ← ffprobe 6항목 검증
@@ -26,6 +27,7 @@ skills/cinema-kinetic-video/
 | 비트싱크 | `--beat-sync` | BGM 온셋을 검출해 카드 컷을 가장 가까운 온셋에 ±0.35초 안에서 맞춘다 |
 | 필름룩 | `spec.look` | `cinematic-navy`(기본) · `golden-archive` · `noir-editorial` · `warm-documentary` |
 | 모션샷 | `card.motion` | `slideUp`(기본) · `easeOutExpo` · `punchScale` · `fadeSmooth` |
+| 자막 내보내기 | `--export-srt out.srt` | 낭독 시작(`at`)과 TTS 실측 길이로 `.srt`(UTF-8 BOM)를 만든다 — 영상과 같은 스펙에서 뽑힌다 |
 
 `librosa` 는 선택입니다. 없으면 numpy+ffmpeg 폴백으로 같은 결과를 냅니다.
 

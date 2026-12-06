@@ -40,6 +40,7 @@
 | `SKILL.md` | `cinema-kinetic-video` 스킬 — 5원칙·사용법·스토리보드 스펙 필드·v2.0 기능 |
 | `scripts/build_cinema_kinetic.py` | JSON 스토리보드 → MP4. `--assets-root`로 상대 경로를 풀고, `--beat-sync`·`spec.look`·`card.motion`을 적용하며, 한글 폰트를 `fonts/`·OS 기본값에서 찾는다 |
 | `scripts/beat_snap.py` | BGM 온셋 검출(librosa 우선 → numpy+ffmpeg 폴백) · 카드 컷 ±0.35초 스냅 · `--self-test` |
+| `scripts/srt_export.py` | `--export-srt` 자막 — 낭독 구간 실측 길이로 `.srt`(UTF-8 BOM) 생성 |
 | `presets/fiu-25th.json` | 실제 방송용 최종 레시피(51초 · 카드 8장 · 낭독 5줄) |
 | `presets/song-changgi.json` | v2.0 참고 레시피 — 필름룩 + 모션 4종 + 비트싱크(44초) |
 | `tests/verify_cinema_kinetic.py` | ffprobe 6항목 검증(스트림·1280×720·H.264·AAC 스테레오·길이 ±0.5초) |
@@ -52,10 +53,10 @@ python3 skills/cinema-kinetic-video/scripts/build_cinema_kinetic.py \
   --spec skills/cinema-kinetic-video/presets/fiu-25th.json \
   --assets-root . --out output_cinema.mp4
 
-# 비트싱크 + 필름룩 + 모션
+# 비트싱크 + 필름룩 + 모션 (+ 자막)
 python3 skills/cinema-kinetic-video/scripts/build_cinema_kinetic.py \
   --spec skills/cinema-kinetic-video/presets/song-changgi.json \
-  --assets-root . --beat-sync --out output_cinema_v2.mp4
+  --assets-root . --beat-sync --export-srt output_cinema.srt --out output_cinema_v2.mp4
 
 python3 skills/cinema-kinetic-video/tests/verify_cinema_kinetic.py \
   --video output_cinema.mp4 --spec skills/cinema-kinetic-video/presets/fiu-25th.json

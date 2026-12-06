@@ -35,6 +35,7 @@ jobs:
         run: |
           python3 -m py_compile skills/cinema-kinetic-video/scripts/build_cinema_kinetic.py
           python3 -m py_compile skills/cinema-kinetic-video/scripts/beat_snap.py
+          python3 -m py_compile skills/cinema-kinetic-video/scripts/srt_export.py
 
       - name: beat_snap 자가 검증 (클릭 트랙 → 온셋·스냅)
         run: python3 skills/cinema-kinetic-video/scripts/beat_snap.py --self-test | tee beat.log
