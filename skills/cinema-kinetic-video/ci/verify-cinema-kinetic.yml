@@ -42,9 +42,16 @@ jobs:
 
       - name: 스펙 JSON 필수 필드 검사
         run: |
-          for f in skills/cinema-kinetic-video/presets/*.json; do
-            python3 -c "import json,sys; d=json.load(open(sys.argv[1],encoding='utf-8')); assert d['cards'] and d['narrations'] and d['total_duration']>0; assert all('start' in c and 'end' in c and 'main_text' in c for c in d['cards']); print('OK', sys.argv[1])" "$f"
-          done | tee spec.log
+          python3 -c "
+          import glob, json, sys
+          bad = 0
+          for f in sorted(glob.glob('skills/cinema-kinetic-video/presets/*.json')):
+              d = json.load(open(f, encoding='utf-8'))
+              ok = bool(d.get('cards')) and bool(d.get('narrations')) and d.get('total_duration', 0) > 0 and all('start' in c and 'end' in c and 'main_text' in c for c in d['cards'])
+              print(('OK   ' if ok else 'FAIL ') + f)
+              bad += 0 if ok else 1
+          sys.exit(1 if bad else 0)
+          " | tee spec.log
 
       - name: 샘플 영상 검증 (output_cinema.mp4 가 있으면 ffprobe 6항목)
         run: |
