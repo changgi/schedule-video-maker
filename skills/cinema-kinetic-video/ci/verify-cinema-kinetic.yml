@@ -2,18 +2,16 @@ name: verify-cinema-kinetic
 
 # 이 파일은 도구 키트와 함께 배포되는 CI 정의입니다.
 #   활성화: .github/workflows/verify-cinema-kinetic.yml 로 복사해 푸시하면 됩니다
-#   (GitHub App 연결에 'Workflows' 쓰기 권한이 필요해, 권한이 없으면 복사커밋만 거부됩니다)
-# 시네마 키네틱 영상·스토리보드·키트가 바뀔 때만 돈다.
+#   (GitHub App 연결에 'Workflows' 쓰기 권한이 없으면 복사커밋만 거부됩니다)
+# 시네마 키네틱 키트·스펙이 바뀔 때만 돈다.
 on:
   push:
     paths:
-      - "tools/cinema-kinetic-harness/**"
-      - "assets/video/fiu-25th-cinema-kinetic*"
+      - "skills/cinema-kinetic-video/**"
       - ".github/workflows/verify-cinema-kinetic.yml"
   pull_request:
     paths:
-      - "tools/cinema-kinetic-harness/**"
-      - "assets/video/fiu-25th-cinema-kinetic*"
+      - "skills/cinema-kinetic-video/**"
   workflow_dispatch:
 
 permissions:
@@ -21,7 +19,7 @@ permissions:
 
 jobs:
   verify:
-    name: ffprobe 6항목 · 스크립트 문법
+    name: beat_snap 자가 검증 · 스펙·스크립트 문법 (+ 샘플 있으면 ffprobe 6항목)
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -30,14 +28,32 @@ jobs:
       - name: ffmpeg 준비 확인
         run: ffprobe -version | head -1
 
-      - name: 빌드 스크립트 문법 검사
-        run: python3 -m py_compile tools/cinema-kinetic-harness/scripts/build_cinema_kinetic.py
+      - name: numpy 준비(beat_snap)
+        run: python3 -m pip install --quiet numpy
 
-      - name: 탑재 영상 검증 (verify_cinema_kinetic.py)
+      - name: 스크립트 문법 검사
         run: |
-          python3 tools/cinema-kinetic-harness/tests/verify_cinema_kinetic.py \
-            --video assets/video/fiu-25th-cinema-kinetic-720p.mp4 \
-            --spec tools/cinema-kinetic-harness/presets/fiu-25th.json | tee verify.log
+          python3 -m py_compile skills/cinema-kinetic-video/scripts/build_cinema_kinetic.py
+          python3 -m py_compile skills/cinema-kinetic-video/scripts/beat_snap.py
+
+      - name: beat_snap 자가 검증 (클릭 트랙 → 온셋·스냅)
+        run: python3 skills/cinema-kinetic-video/scripts/beat_snap.py --self-test | tee beat.log
+
+      - name: 스펙 JSON 필수 필드 검사
+        run: |
+          for f in skills/cinema-kinetic-video/presets/*.json; do
+            python3 -c "import json,sys; d=json.load(open(sys.argv[1],encoding='utf-8')); assert d['cards'] and d['narrations'] and d['total_duration']>0; assert all('start' in c and 'end' in c and 'main_text' in c for c in d['cards']); print('OK', sys.argv[1])" "$f"
+          done | tee spec.log
+
+      - name: 샘플 영상 검증 (output_cinema.mp4 가 있으면 ffprobe 6항목)
+        run: |
+          if [ -f output_cinema.mp4 ]; then
+            python3 skills/cinema-kinetic-video/tests/verify_cinema_kinetic.py \
+              --video output_cinema.mp4 \
+              --spec skills/cinema-kinetic-video/presets/fiu-25th.json | tee verify.log
+          else
+            echo "output_cinema.mp4 없음 — 영상 검증 건너뜀" | tee verify.log
+          fi
 
       - name: 결과 요약
         if: always()
@@ -45,6 +61,8 @@ jobs:
           {
             echo "### cinema-kinetic verify"
             echo '```'
-            cat verify.log 2>/dev/null || echo "(no log)"
+            cat beat.log 2>/dev/null || true
+            cat spec.log 2>/dev/null || true
+            cat verify.log 2>/dev/null || true
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"

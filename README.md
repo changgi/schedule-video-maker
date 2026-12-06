@@ -29,28 +29,37 @@
 └── output.mp4         # 생성 결과 (기본값)
 ```
 
-## 🎬 시네마 키네틱 영상 제작 키트 — `skills/cinema-kinetic-video/`
+## 🎬 시네마 키네틱 영상 제작 키트 v2.0 — `skills/cinema-kinetic-video/`
 
 일정 낭독형(`video_maker.py`)과 별개로, **계속 흐르는 시네마 B-roll 위에 큰 숫자·문장을 얹는** 데이터 브리핑 영상 키트를 함께 넣었습니다.
 「숫자로 보는 FIU 25주년」 51초 영상을 실제로 낳은 파이프라인 그대로입니다(1280×720 · 30fps · H.264/AAC · faststart).
+**v2.0** 에서 렌더 컷을 음악에 붙이고(`--beat-sync`), 필름룩(`spec.look` 4종)과 카드 모션(`card.motion` 4종)을 더했습니다.
 
 | 파일 | 역할 |
 |---|---|
-| `SKILL.md` | `cinema-kinetic-video` 스킬 — 5원칙·사용법·스토리보드 스펙 필드 |
-| `scripts/build_cinema_kinetic.py` | JSON 스토리보드 → MP4. `--assets-root`로 상대 경로를 풀고, 한글 폰트를 `fonts/`·OS 기본값에서 찾는다 |
+| `SKILL.md` | `cinema-kinetic-video` 스킬 — 5원칙·사용법·스토리보드 스펙 필드·v2.0 기능 |
+| `scripts/build_cinema_kinetic.py` | JSON 스토리보드 → MP4. `--assets-root`로 상대 경로를 풀고, `--beat-sync`·`spec.look`·`card.motion`을 적용하며, 한글 폰트를 `fonts/`·OS 기본값에서 찾는다 |
+| `scripts/beat_snap.py` | BGM 온셋 검출(librosa 우선 → numpy+ffmpeg 폴백) · 카드 컷 ±0.35초 스냅 · `--self-test` |
 | `presets/fiu-25th.json` | 실제 방송용 최종 레시피(51초 · 카드 8장 · 낭독 5줄) |
+| `presets/song-changgi.json` | v2.0 참고 레시피 — 필름룩 + 모션 4종 + 비트싱크(44초) |
 | `tests/verify_cinema_kinetic.py` | ffprobe 6항목 검증(스트림·1280×720·H.264·AAC 스테레오·길이 ±0.5초) |
-| `ci/verify-cinema-kinetic.yml` | GitHub Actions 정의 — `.github/workflows/`로 복사하면 켜진다 |
+| `ci/verify-cinema-kinetic.yml` | GitHub Actions 정의 — `.github/workflows/`로 복사하면 켜진다(beat_snap 자가 검증 + 스펙 + 샘플 ffprobe) |
 
 ```bash
-python3 -m pip install -r skills/cinema-kinetic-video/requirements.txt   # edge-tts · Pillow (+ ffmpeg)
+python3 -m pip install -r skills/cinema-kinetic-video/requirements.txt   # edge-tts · Pillow · numpy (+ ffmpeg, librosa 선택)
 
 python3 skills/cinema-kinetic-video/scripts/build_cinema_kinetic.py \
   --spec skills/cinema-kinetic-video/presets/fiu-25th.json \
   --assets-root . --out output_cinema.mp4
 
+# 비트싱크 + 필름룩 + 모션
+python3 skills/cinema-kinetic-video/scripts/build_cinema_kinetic.py \
+  --spec skills/cinema-kinetic-video/presets/song-changgi.json \
+  --assets-root . --beat-sync --out output_cinema_v2.mp4
+
 python3 skills/cinema-kinetic-video/tests/verify_cinema_kinetic.py \
   --video output_cinema.mp4 --spec skills/cinema-kinetic-video/presets/fiu-25th.json
+python3 skills/cinema-kinetic-video/scripts/beat_snap.py --self-test
 ```
 
 새 영상은 `presets/fiu-25th.json` 을 복사해 `title` · `cards` · `narrations` · `total_duration` 만 바꾸면 됩니다.

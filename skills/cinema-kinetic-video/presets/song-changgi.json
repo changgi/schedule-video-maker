@@ -1,0 +1,34 @@
+{
+  "title": "송창기(Song Changgi) — 기록관리 × AI 아키텍트 소개",
+  "voice": "ko-KR-HyunsuMultilingualNeural",
+  "total_duration": 44.0,
+  "look": "golden-archive",
+  "bgm": "downloads/fiu-documentary-score.mp3",
+  "opening_clips": [
+    {"path": "downloads/changgi-clip-archives.mp4", "ss": 0.3, "dur": 5.0},
+    {"path": "downloads/kofiu-scene1-v3.mp4", "ss": 2.0, "dur": 3.5}
+  ],
+  "mid_clips": [
+    {"path": "downloads/kofiu-scene3.mp4", "ss": 0.5, "dur": 12.0},
+    {"path": "downloads/changgi-clip-studio.mp4", "ss": 0.3, "dur": 7.5},
+    {"path": "downloads/changgi-clip-archives.mp4", "ss": 0.5, "dur": 6.5}
+  ],
+  "closing_clips": [
+    {"path": "downloads/changgi-clip-studio.mp4", "ss": 0.3, "dur": 9.5, "vf": "scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720,tpad=stop_mode=clone:stop_duration=2.0,trim=0:9.5,setpts=PTS-STARTPTS"}
+  ],
+  "overlay_window": {"start": 8.5, "duration": 26.0},
+  "cards": [
+    {"start": 0.0, "end": 4.5, "pill": "국가기록원 공업연구사 · 고려대 임베디드SW 석사", "top_label": "기록관리와 컴퓨터공학을 잇다", "main_text": "송창기", "main_size": 144, "main_color": "gold", "sub_label": "공공 AX · AI 기록관리 아키텍트", "sub_color": "white", "motion": "slideUp"},
+    {"start": 4.5, "end": 10.5, "pill": "국내외 기록 통합 검색 · 고문서 AI 복원", "top_label": "국내외 아카이브 통합", "main_text": "43개 채널", "count_from": 0, "count_to": 43, "count_fmt": "{val}개 채널", "count_sec": 1.3, "main_size": 148, "main_color": "sky", "sub_label": "726건 고문서 · 빈칸 373자리 근거 추정", "sub_color": "white", "motion": "punchScale"},
+    {"start": 10.5, "end": 16.5, "pill": "실제 동작하는 공공·기록 AI 포트폴리오", "top_label": "라이브 운영 서비스", "main_text": "28개", "count_from": 0, "count_to": 28, "count_fmt": "{val}개 라이브", "count_sec": 1.3, "main_size": 144, "main_color": "gold", "sub_label": "전 화면 디자인·접근성 100.0 A+", "sub_color": "white", "motion": "easeOutExpo"},
+    {"start": 16.5, "end": 21.5, "pill": "공공AX 언컨퍼런스 · 금융정보분석원(FIU) 전 직원 특강", "top_label": "공모전 · 공공 AI 강연", "main_text": "현장 검증", "main_size": 132, "main_color": "white", "sub_label": "비 마이 에이전트 · 바이브 코딩 페스타 출품", "sub_color": "sky", "motion": "fadeSmooth"},
+    {"start": 21.5, "end": 26.0, "pill": "송창기 공식 포트폴리오", "top_label": "기록의 깊이에 AI의 속도를 더하다", "main_text": "changgi.archives.ai.kr", "main_size": 68, "main_color": "gold", "sub_label": "AI·기록관리 실무 협업과 강연", "sub_color": "white", "motion": "easeOutExpo"}
+  ],
+  "narrations": [
+    {"at": 0.4, "narration": "수백 년의 기록과 오늘의 인공지능이 만나는 자리."},
+    {"at": 8.6, "narration": "국가기록원 공업연구사이자 임베디드 소프트웨어 석사, 송창기입니다."},
+    {"at": 14.5, "narration": "국내외 마흔세 개 아카이브 채널과 칠백여 건의 고문서를 인공지능으로 연결하고,"},
+    {"at": 21.0, "narration": "스물여덟 개의 라이브 서비스와 공공기관 특강으로 실무의 변화를 증명해 왔습니다."},
+    {"at": 31.5, "narration": "기록의 깊이에 인공지능의 속도를 더하는 아키텍트, 송창기입니다."}
+  ]
+}
