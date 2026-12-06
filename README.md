@@ -1,5 +1,7 @@
 # 📽️ 일정 기반 영상 자동 제작 도구 (schedule-video-maker)
 
+> 🔗 **쇼케이스 사이트**: https://schedule-video-maker.archives.ai.kr/ · 저장소는 **public** 입니다.
+
 `schedule.json` 한 장과 사진/영상 폴더만 있으면 **12개월 일정 홍보 영상**을 자동으로 만드는 도구입니다.
 월별 항목마다 제목·사진/영상 폴더·사진 표시 시간·자막(카라오케 하이라이트)을 지정하고, 세로/가로 자막 위치·색·전환 효과를 CLI로 덮어쓸 수 있습니다.
 
@@ -10,7 +12,7 @@
 | 원본 | Claude 웹세션 「일정 기반 영상 자동 제작 도구」 (2026-03-11, 30메시지) |
 | 세션 URL | https://claude.ai/chat/cda0e518-ab90-478b-b00a-2e8f1de1ea62 |
 | 산출물 | `video_maker.py`(19.6KB) + `schedule.json`(4.1KB), 원본 실행 결과 `karaoke_v7.mp4` |
-| 아카이브 정리 | 2026-12-06 (스캔 0건, private) |
+| 아카이브 정리 | 2026-12-06 (스캔 0건, public) |
 
 ## 구성
 
