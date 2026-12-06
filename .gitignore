@@ -1,0 +1,29 @@
+# secrets
+.env
+.env.*
+!.env.example
+private/
+secrets/
+*.pem
+*.key
+
+# inputs / outputs
+media/**/photos/*
+media/**/videos/*
+!media/**/.gitkeep
+*.mp4
+*.mov
+*.wav
+*.mp3
+
+# python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# os / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

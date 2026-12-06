@@ -1,0 +1,123 @@
+{
+  "config": {
+    "font_size": 88,
+    "subtitle_align": "bottom",
+    "subtitle_margin": 70,
+    "font_color_lit": "255,255,255",
+    "font_color_unlit": "120,120,120",
+    "fade_duration": 0.15,
+    "transition": "fade",
+    "transition_dur": 0.5
+  },
+  "items": [
+    {
+      "title": "1월 - 신년 교육 개강",
+      "photo_folder": "media/01_january/photos",
+      "video_folder": "media/01_january/videos",
+      "photo_duration": 4,
+      "subtitles": [
+        {"offset": 0.5, "duration": 3.0, "text": "새해의 시작과 함께\n교육이 시작됩니다"},
+        {"offset": 4.5, "duration": 3.0, "text": "함께 성장하는 한 해가 되길"}
+      ]
+    },
+    {
+      "title": "2월 - 기초 기록관리 과정",
+      "photo_folder": "media/02_february/photos",
+      "video_folder": "media/02_february/videos",
+      "photo_duration": 4,
+      "subtitles": [
+        {"offset": 0.5, "duration": 3.5, "text": "기록의 기초부터 차근차근"}
+      ]
+    },
+    {
+      "title": "3월 - AI 기록관리 특강",
+      "photo_folder": "media/03_march/photos",
+      "video_folder": "media/03_march/videos",
+      "photo_duration": 5,
+      "subtitles": [
+        {"offset": 0.5, "duration": 4.0, "text": "AI와 기록관리의 만남\n새로운 미래를 열다"}
+      ]
+    },
+    {
+      "title": "4월 - 전자기록 실무 교육",
+      "photo_folder": "media/04_april/photos",
+      "video_folder": "media/04_april/videos",
+      "photo_duration": 4,
+      "subtitles": [
+        {"offset": 0.5, "duration": 3.0, "text": "디지털 시대의 기록 실무"}
+      ]
+    },
+    {
+      "title": "5월 - 현장 견학 프로그램",
+      "photo_folder": "media/05_may/photos",
+      "video_folder": "media/05_may/videos",
+      "photo_duration": 4,
+      "subtitles": [
+        {"offset": 0.5, "duration": 3.5, "text": "현장에서 배우는 살아있는 기록"}
+      ]
+    },
+    {
+      "title": "6월 - 하반기 워크숍",
+      "photo_folder": "media/06_june/photos",
+      "video_folder": "media/06_june/videos",
+      "photo_duration": 4,
+      "subtitles": [
+        {"offset": 0.3, "duration": 3.0, "text": "현장에서 배우는 실무 역량"}
+      ]
+    },
+    {
+      "title": "7월 - 기록물 평가·선별 과정",
+      "photo_folder": "media/07_july/photos",
+      "video_folder": "media/07_july/videos",
+      "photo_duration": 4,
+      "subtitles": [
+        {"offset": 0.5, "duration": 3.5, "text": "무엇을 남길 것인가\n기록의 가치를 판단하다"}
+      ]
+    },
+    {
+      "title": "8월 - 비공개 기록물 관리",
+      "photo_folder": "media/08_august/photos",
+      "video_folder": "media/08_august/videos",
+      "photo_duration": 4,
+      "subtitles": [
+        {"offset": 0.5, "duration": 3.0, "text": "보안과 공개 사이에서\n기록을 지키다"}
+      ]
+    },
+    {
+      "title": "9월 - 구술기록 수집 교육",
+      "photo_folder": "media/09_september/photos",
+      "video_folder": "media/09_september/videos",
+      "photo_duration": 5,
+      "subtitles": [
+        {"offset": 0.5, "duration": 4.0, "text": "사람의 이야기를 기록으로\n구술의 힘"}
+      ]
+    },
+    {
+      "title": "10월 - 아카이브 구축 심화",
+      "photo_folder": "media/10_october/photos",
+      "video_folder": "media/10_october/videos",
+      "photo_duration": 4,
+      "subtitles": [
+        {"offset": 0.5, "duration": 3.5, "text": "체계적인 아카이브를 향해"}
+      ]
+    },
+    {
+      "title": "11월 - 국제 기록관리 세미나",
+      "photo_folder": "media/11_november/photos",
+      "video_folder": "media/11_november/videos",
+      "photo_duration": 5,
+      "subtitles": [
+        {"offset": 0.5, "duration": 4.0, "text": "세계와 함께하는\n한국의 기록관리"}
+      ]
+    },
+    {
+      "title": "12월 - 연말 성과 보고",
+      "photo_folder": "media/12_december/photos",
+      "video_folder": "media/12_december/videos",
+      "photo_duration": 5,
+      "subtitles": [
+        {"offset": 0.5, "duration": 4.0, "text": "한 해를 마무리하며\n감사드립니다"}
+      ]
+    }
+  ]
+}
