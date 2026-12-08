@@ -220,7 +220,20 @@ footer{margin:96px 0 0;border-top:1px solid var(--line);
 
 :root{--accent:#ffd166;--accent2:#06d6a0}
 </style>
-</head>
+<style id="cat12-depth">
+/* P2 · 배경 깊이 3레이어 + 카드 표면 그림자 (카탈로그 12종 공통 마감) */
+body{background-image:
+  radial-gradient(62vw 48vh at 12% -6%, color-mix(in srgb, var(--accent) 15%, transparent), transparent 64%),
+  radial-gradient(52vw 42vh at 88% 0%, color-mix(in srgb, var(--accent2) 10%, transparent), transparent 62%),
+  linear-gradient(180deg, #08090c 0%, #0a0c11 58%, #08090c 100%);
+  background-repeat:no-repeat;
+  background-size:auto}
+html::after{content:"";position:fixed;inset:0;z-index:-4;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.04'/%3E%3C/svg%3E");
+  background-size:180px 180px}
+:where(.card, .panel, .preset, .tile){box-shadow:0 1px 0 rgba(255,255,255,.045) inset, 0 1px 2px rgba(0,0,0,.32), 0 18px 40px -30px rgba(0,0,0,.85)}
+</style>
+
 <body>
 <a class="skip" href="#main">본문으로 건너뛰기</a>
 <header class="top"><div class="wrap in">
