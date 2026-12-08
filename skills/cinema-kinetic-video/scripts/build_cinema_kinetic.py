@@ -1,5 +1,12 @@
 #!/usr/bin/env python3
-"""cinema-kinetic v2.0 — JSON 스토리보드 → 1280×720 30fps 시네마 키네틱 MP4.
+"""cinema-kinetic v2.2 — JSON 스토리보드 → 1280×720 30fps 시네마 키네틱 MP4.
+
+v2.2 추가 (2026-12-08)
+  · --export-srt 뒤에 자막 품질 게이트 R1~R7 자동 실행(scripts/subtitle_qa.py)
+    · 위반은 기본적으로 경고(빌드는 계속), --qa-strict 면 빌드 실패(종료코드 1)
+    · 결과는 <srt>.qa.json 에 남는다 — 납품 근거
+  · --no-qa-srt          자막 QA 생략
+  · --srt-bom            BOM 있는 UTF-8(구형 Windows 메모장). 기본은 BOM 없음(R7)
 
 v2.0 추가
   · --beat-sync          카드 컷을 BGM 온셋에 ±0.35초로 스냅 (scripts/beat_snap.py)
@@ -25,10 +32,12 @@ import edge_tts
 try:
     from beat_snap import detect_onsets, snap_time
     from srt_export import write_srt
+    from subtitle_qa import audit as subtitle_audit
 except ImportError:  # 다른 폴더에서 불러올 때도 같은 키트의 beat_snap 을 찾는다
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     from beat_snap import detect_onsets, snap_time
     from srt_export import write_srt
+    from subtitle_qa import audit as subtitle_audit
 
 W, H, FPS = 1280, 720, 30
 
@@ -231,13 +240,20 @@ def apply_beat_sync(spec, root):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="시네마 키네틱 v2.0 — JSON 스토리보드 → MP4")
+    ap = argparse.ArgumentParser(description="시네마 키네틱 v2.2 — JSON 스토리보드 → MP4")
     ap.add_argument("--spec", required=True, help="스토리보드 JSON 경로")
     ap.add_argument("--out", required=True, help="출력 MP4 경로")
     ap.add_argument("--assets-root", default=os.getcwd(),
                     help="스펙 안의 상대 경로(opening/mid/closing clips, bgm)를 찾을 기준 폴더 (기본: 현재 폴더)")
     ap.add_argument("--beat-sync", action="store_true", help="카드 컷을 BGM 온셋에 ±0.35초로 스냅")
     ap.add_argument("--export-srt", default="", help="선택: 한국어/영문 .srt 자막 파일 저장 경로")
+    ap.add_argument("--no-qa-srt", dest="qa_srt", action="store_false",
+                    help="--export-srt 뒤 자막 품질 게이트(R1~R7)를 생략한다")
+    ap.add_argument("--qa-strict", action="store_true",
+                    help="자막 QA 위반이 있으면 빌드를 실패시킨다(종료코드 1)")
+    ap.add_argument("--srt-bom", action="store_true",
+                    help="자막을 BOM 있는 UTF-8 로 저장(구형 Windows 메모장). 기본은 BOM 없음")
+    ap.add_argument("--qa-max-chars", type=int, default=42, help="자막 QA R3 최대 글자 수(기본 42)")
     args = ap.parse_args()
 
     with open(args.spec, encoding="utf-8") as f:
@@ -253,8 +269,23 @@ def main():
     try:
         vo_paths = asyncio.run(gen_tts(spec["narrations"], spec.get("voice", "ko-KR-HyunsuMultilingualNeural"), work_dir))
         if args.export_srt:
-            write_srt(spec["narrations"], vo_paths, args.export_srt)
+            write_srt(spec["narrations"], vo_paths, args.export_srt, bom=args.srt_bom)
             print("Saved SRT:", args.export_srt)
+            if args.qa_srt:
+                report = subtitle_audit(args.export_srt, max_chars=args.qa_max_chars)
+                stats = report.get("stats") or {}
+                mark = "PASS" if report["ok"] else "FAIL"
+                print(f"[subtitle-qa] {mark} R1~R7 · 자막 {report['cues']}개 · "
+                      f"CPS 최대 {stats.get('cps_max')} · 최장 {stats.get('chars_max')}자 · "
+                      f"위반 {len(report['violations'])}건")
+                for item in report["violations"][:6]:
+                    print(f"    - {item['rule']} #{item['cue']}: {item['msg']}")
+                qa_json = os.path.splitext(args.export_srt)[0] + ".qa.json"
+                with open(qa_json, "w", encoding="utf-8") as fh:
+                    json.dump(report, fh, ensure_ascii=False, indent=1)
+                print("    report:", qa_json)
+                if not report["ok"] and args.qa_strict:
+                    raise SystemExit(1)
         ov_dir = render_overlays(spec, work_dir)
 
         cmd = ["ffmpeg", "-y"]

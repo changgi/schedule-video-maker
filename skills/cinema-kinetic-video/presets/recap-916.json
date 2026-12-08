@@ -1,0 +1,102 @@
+{
+  "_note": "9:16 2분할 리캡 릴스 — 실제 자산으로 바로 돌려 보는 예시. assets_root=/workspace 로 실행하면 2026 성과 리캡이 그대로 나온다. 새 릴스는 이 파일을 복사해 clips/brand/outro만 바꾼다.",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "clip_sec": 2.0,
+  "preroll": 2.5,
+  "outro_sec": 2.0,
+  "target_lufs": -16.0,
+  "review_cuts": 8,
+  "brand": {
+    "kicker": "2026 · YEAR IN REVIEW",
+    "title": "2026 CHANGGI MOMENTS",
+    "subtitle": "기록과 AI의 1년 — 국가기록원에서 강연·공모전·출판까지",
+    "accent": "#F5C169",
+    "accent2": "#38E0C4",
+    "footer_left": "changgi.archives.ai.kr",
+    "footer_right": "SEOUL · 2026.12"
+  },
+  "outro": {
+    "title": "2026",
+    "subtitle": "CHANGGI MOMENTS",
+    "stat": "12 HIGHLIGHTS · 5 BOOKS / 10 VOLUMES · 43 CHANNELS · 22 LIVE SERVICES",
+    "url": "changgi.archives.ai.kr",
+    "closing": "끝까지 봐주셔서 고맙습니다"
+  },
+  "bgm": "deliverables/2026-recap-reel/assets/bgm_final.wav",
+  "clips": [
+    {
+      "image": "deliverables/2026-recap-reel/assets/hl/01_portfolio.png",
+      "title": "이번 주, 새로 걸린 것들",
+      "sub": "매주 갱신되는 성과 기록 · changgi.archives.ai.kr",
+      "tag": "2026.12"
+    },
+    {
+      "image": "deliverables/2026-recap-reel/assets/hl/02_career.png",
+      "title": "기록을 다루는 공무원이 AI를 만드는 이유",
+      "sub": "국가기록원 기록관리교육센터 · 공업연구사 9년 9개월",
+      "tag": "2017 → NOW"
+    },
+    {
+      "image": "deliverables/2026-recap-reel/assets/hl/03_years.png",
+      "title": "2020–2025, 수치로 남긴 공직 성과",
+      "sub": "최초 복구 · 278만 점 해외기록 · 만족도 93.5%",
+      "tag": "2020–2025"
+    },
+    {
+      "image": "deliverables/2026-recap-reel/assets/hl/04_seoulfair.png",
+      "title": "공공AX 언컨퍼런스 발제",
+      "sub": "UC137 · 공공 AI 경험 나눔",
+      "tag": "12.18"
+    },
+    {
+      "image": "deliverables/2026-recap-reel/assets/hl/05_kofiu.png",
+      "title": "금융정보분석원 전 직원 특강",
+      "sub": "생성형 AI 활용 · 12.21",
+      "tag": "LECTURE"
+    },
+    {
+      "image": "deliverables/2026-recap-reel/assets/hl/06_pubax.png",
+      "title": "기록관리 MCP 3종 라이브",
+      "sub": "43채널 연합 검색 · 보존기간 판정 12도구",
+      "tag": "LIVE"
+    },
+    {
+      "image": "deliverables/2026-recap-reel/assets/hl/07_bemyagent.png",
+      "title": "신간 2종 완고 — 한·영 4종",
+      "sub": "PDF · EPUB · 아마존 애플 유통",
+      "tag": "BOOKS"
+    },
+    {
+      "image": "deliverables/2026-recap-reel/assets/hl/08_vibefesta.png",
+      "title": "공모전 · 페스타 출품",
+      "sub": "비 마이 에이전트 · 바이브 코딩 페스타",
+      "tag": "AWARDS"
+    },
+    {
+      "image": "deliverables/2026-recap-reel/assets/hl/09_books.png",
+      "title": "하네스 2대 — 영상·UI 제작 자산",
+      "sub": "시네마 키네틱 · UI 크래프트",
+      "tag": "HARNESS"
+    },
+    {
+      "image": "deliverables/2026-recap-reel/assets/hl/10_lacuna.png",
+      "title": "라이브 28곳 100.0 A+",
+      "sub": "디자인 17선 · 접근성 전수 검증",
+      "tag": "100.0"
+    },
+    {
+      "image": "deliverables/2026-recap-reel/assets/hl/11_43ch.png",
+      "title": "강의·자문 요청이 이어지는 이유",
+      "sub": "현장에서 쓰는 도구만 만든다",
+      "tag": "2026"
+    },
+    {
+      "image": "deliverables/2026-recap-reel/assets/hl/12_gallery.png",
+      "title": "2027, 다음 기록",
+      "sub": "기록의 깊이에 AI의 속도를 더한다",
+      "tag": "NEXT"
+    }
+  ]
+}

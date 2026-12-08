@@ -29,22 +29,28 @@
 └── output.mp4         # 생성 결과 (기본값)
 ```
 
-## 🎬 시네마 키네틱 영상 제작 키트 v2.0 — `skills/cinema-kinetic-video/`
+## 🎬 시네마 키네틱 영상 제작 키트 v2.2 — `skills/cinema-kinetic-video/`
 
 일정 낭독형(`video_maker.py`)과 별개로, **계속 흐르는 시네마 B-roll 위에 큰 숫자·문장을 얹는** 데이터 브리핑 영상 키트를 함께 넣었습니다.
 「숫자로 보는 FIU 25주년」 51초 영상을 실제로 낳은 파이프라인 그대로입니다(1280×720 · 30fps · H.264/AAC · faststart).
 **v2.0** 에서 렌더 컷을 음악에 붙이고(`--beat-sync`), 필름룩(`spec.look` 4종)과 카드 모션(`card.motion` 4종)을 더했습니다.
+**v2.2**(2026-12-08) 에서는 9:16 분할 스크린 리캡·홍보 릴스(2패스 `-16 LUFS` · 검수 시트)와 **자막 품질 게이트 R1~R7** 을 더했습니다 — `--export-srt` 직후 자동 검사, 결과는 `<srt>.qa.json`.
 
 | 파일 | 역할 |
 |---|---|
-| `SKILL.md` | `cinema-kinetic-video` 스킬 — 5원칙·사용법·스토리보드 스펙 필드·v2.0 기능 |
+| `SKILL.md` | `cinema-kinetic-video` 스킬 — 8원칙·사용법·스토리보드 스펙 필드·자막 QA·v2.2 기능 |
 | `scripts/build_cinema_kinetic.py` | JSON 스토리보드 → MP4. `--assets-root`로 상대 경로를 풀고, `--beat-sync`·`spec.look`·`card.motion`을 적용하며, 한글 폰트를 `fonts/`·OS 기본값에서 찾는다 |
 | `scripts/beat_snap.py` | BGM 온셋 검출(librosa 우선 → numpy+ffmpeg 폴백) · 카드 컷 ±0.35초 스냅 · `--self-test` |
-| `scripts/srt_export.py` | `--export-srt` 자막 — 낭독 구간 실측 길이로 `.srt`(UTF-8 BOM) 생성 |
+| `scripts/srt_export.py` | `--export-srt` 자막 — 실측 길이로 `.srt` 생성, 줄당 42자·최대 2줄로 접고 BOM 없이 저장(R7) |
+| `scripts/subtitle_qa.py` | 자막 품질 게이트 R1~R7(SRT·VTT) — 역전·CPS·길이·간격·빈자막·짧음·BOM, 종료코드 0/1 |
+| `scripts/reels_split916.py` | 9:16(1080×1920) 분할 스크린 리캡·홍보 릴스 — 상단 하이라이트 + 하단 타임라인 UI, 2패스 -16 LUFS, 검수 시트 |
 | `presets/fiu-25th.json` | 실제 방송용 최종 레시피(51초 · 카드 8장 · 낭독 5줄) |
 | `presets/song-changgi.json` | v2.0 참고 레시피 — 필름룩 + 모션 4종 + 비트싱크(44초) |
+| `presets/recap-916.json` | 9:16 리캡 릴스 레시피(v2.2) |
 | `tests/verify_cinema_kinetic.py` | ffprobe 6항목 검증(스트림·1280×720·H.264·AAC 스테레오·길이 ±0.5초) |
-| `ci/verify-cinema-kinetic.yml` | GitHub Actions 정의 — `.github/workflows/`로 복사하면 켜진다(beat_snap 자가 검증 + 스펙 + 샘플 ffprobe) |
+| `tests/verify_subtitle_qa.py` | 자막 QA 규칙별 자체 검증 10항목 |
+| `tests/verify_reels_split916.py` | 릴스 구조·길이·음량·검수시트·리포트 21항목 |
+| `ci/verify-cinema-kinetic.yml` | GitHub Actions 정의 — `.github/workflows/`로 복사하면 켜진다(beat_snap·자막 QA 자가 검증 + 스펙 + 샘플 ffprobe) |
 
 ```bash
 python3 -m pip install -r skills/cinema-kinetic-video/requirements.txt   # edge-tts · Pillow · numpy (+ ffmpeg, librosa 선택)

@@ -1,77 +1,101 @@
 ---
 name: cinema-kinetic-video
-description: "v2.0 — Builds broadcast-grade continuous-cinema shadowed kinetic-typography explainer videos (Korean/English) from a JSON storyboard spec: seamless B-roll, librosa/numpy beat-snapping, Lemo Opuscar film look presets, Video ShotCraft motion easing recipes, zero-garble Pillow typography, HyunsuMultilingualNeural narration, sidechain-ducked BGM, and moving closing clip."
+description: "v2.2 — Builds broadcast-grade continuous-cinema shadowed kinetic-typography explainer videos (Korean/English) from a JSON storyboard spec: seamless B-roll, librosa/numpy beat-snapping, Lemo Opuscar film look presets, Video ShotCraft motion easing recipes, zero-garble Pillow typography, HyunsuMultilingualNeural narration, SRT caption export with R1-R7 subtitle QA gate, sidechain-ducked BGM, and moving closing clip. Also renders 9:16 split-screen recap/promo reels (top 16:9 highlight + bottom beat-synced timeline UI, -16 LUFS normalisation, automatic 6-9 cut review sheet)."
 ---
 
-# Cinema Kinetic Video Skill (v2.0)
+# Cinema Kinetic Video Skill (v2.2)
 
-일정·안내 영상에 **숫자와 핵심 문장을 시네마처럼 얹는** 제작 스킬입니다.
-이 저장소의 `video_maker.py`가 사진·영상 폴더를 이어 붙이는 "일정 낭독형"이라면,
-이 키트는 **계속 흐르는 B-roll 위에 큰 숫자·문장을 결정적으로 그려** 데이터 브리핑·기관 소개·오프닝 필름을 만듭니다.
+Produces 16:9 (1280×720, 30fps, H.264/AAC) documentary & executive briefing videos,
+and **9:16 (1080×1920, 30fps) split-screen recap/promo reels**.
 
-16:9(1280×720, 30fps, H.264/AAC) · `-movflags +faststart` 로 웹·USB 어디서든 바로 재생됩니다.
+## Core Principles & Absorbed Capabilities
 
-## Core Principles (Learned & Locked)
+1. **Continuous Shadowed Cinema** — B-roll keeps moving behind a soft dark scrim (`rgba(7,12,24,0.62)`); zero jarring white-screen cuts.
+2. **Zero AI-Garbled Korean Text** — all Korean typography & animated counters are drawn deterministically with Pillow.
+3. **Beat-Synced Cuts** — `--beat-sync` snaps card transitions to the nearest musical onset (`±0.35s`) through `scripts/beat_snap.py` (librosa first, numpy+ffmpeg fallback; `--self-test` for a click-track check).
+4. **Film Look Presets** (`lemo-opuscar` inspired) — `spec.look`: `cinematic-navy` (default) · `golden-archive` · `noir-editorial` · `warm-documentary`.
+5. **Motion Shot Recipes** (`video-shotcraft` inspired) — `card.motion`: `slideUp` (default) · `easeOutExpo` · `punchScale` · `fadeSmooth`.
+6. **SRT Captions + QA gate** — `--export-srt out.srt` writes narration cues timed by measured TTS length, wraps them to ≤2 lines × 42 chars, and **runs R1–R7 QA** (`scripts/subtitle_qa.py`). UTF-8 **without BOM** by default (R7).
+7. **Warm Documentary Voice** — `ko-KR-HyunsuMultilingualNeural` + `bass=g=2.5:f=140` + `sidechaincompress` BGM ducking + generous moving outro.
+8. **Portable Paths & Fonts** — `--assets-root` resolves relative clip/BGM paths; Korean fonts are looked up in `fonts/`, `CINEMA_KINETIC_FONT_*` env vars, then OS defaults (Linux/macOS/Windows).
 
-1. **No jarring white-screen cuts** — B-roll은 끊지 않는다. 어두운 비네트 스크림(`rgba(7,12,24,0.62)` + 라운드 유리 프레임)만 얹어 데이터 구간이 오프닝·클로징과 한 몸처럼 이어지게 한다.
-2. **Zero AI-garbled Korean text** — 한글 숫자·문장은 AI 영상 생성기에 맡기지 않고 Pillow로 결정적으로 그린다(`NotoSansKR-700.ttf` · `NotoSansKR-500.ttf`).
-3. **Warm Documentary Voice** — `ko-KR-HyunsuMultilingualNeural` + 저역 EQ(`bass=g=2.5:f=140`), BGM은 `sidechaincompress`(`threshold=0.02:ratio=4`)로 덕킹.
-4. **Unhurried Moving Outro** — 실제 움직이는 클로징 클립 + 2.4초 영상/3.5초 오디오 페이드아웃(총 8.5초 이상).
-5. **Web-ready by default** — moov 앞머리(faststart), 720p AVC High@4.0, AAC 스테레오.
+## 자막 품질 게이트 R1~R7 (v2.2 · 2026-12-08)
 
-## v2.0 — 비트싱크 · 필름룩 · 모션샷
+`whisper-subtitle-kit`의 자막 QA를 이 키트에 이식했다. `--export-srt` 직후 자동으로 돌고,
+결과는 `<srt>.qa.json` 에 남는다. **자막이 나와도 검사 없이 배포하지 않는다.**
 
-| 기능 | 쓰는 법 | 동작 |
+| 규칙 | 내용 | 잡는 사고 |
 |---|---|---|
-| **비트싱크** | `--beat-sync` | `scripts/beat_snap.py` 가 BGM 온셋을 검출해 카드 컷을 가장 가까운 온셋에 `±0.35s` 안에서 스냅한다. librosa 우선, 없거나 실패하면 numpy+ffmpeg 폴백(무설치 동작). 앞 카드와 최소 0.8초·오버레이 끝 0.3초 여유를 지키고 `[beat-sync] onsets=… cards=… moved=… #2:4.5→4.29` 로 보고한다 |
-| **필름룩** (`lemo-opuscar` 영감) | `spec.look` | `cinematic-navy`(기본) · `golden-archive` · `noir-editorial` · `warm-documentary` — 색보정(`eq`/`colorbalance`/`hue`) + 비네트 |
-| **모션샷** (`video-shotcraft` 영감) | `card.motion` | `slideUp`(기본) · `easeOutExpo`(빠른 감속) · `punchScale`(작게 시작해 타이틀 팝) · `fadeSmooth`(이동 없이 알파 페이드) |
-| **자막 내보내기** | `--export-srt out.srt` | TTS로 만든 낭독 구간의 실제 길이를 재서 `{at}` 시작·정확한 종료의 `.srt`(UTF-8 BOM)를 남긴다 — 유튜브·프레젠테이션 자막용 |
+| R1 | 시간 역전·겹침 금지 | 앞뒤 자막이 겹쳐 한 줄이 사라짐 |
+| R2 | 초당 글자 수 ≤ 20 | 너무 빨리 지나가 읽을 수 없음 |
+| R3 | ≤ 42자 · 최대 2줄 | 화면을 덮거나 잘림 |
+| R4 | 자막 사이 간격 ≥ 0.06초 | 붙은 자막이 깜빡임을 만듦 |
+| R5 | 빈 자막 금지 | 검은 상자만 뜨는 구간 |
+| R6 | 자막 1개 ≥ 0.5초 | 깜빡하고 사라짐 |
+| R7 | BOM 없는 UTF-8 | 일부 플레이어에서 첫 글자 깨짐 |
 
-`presets/song-changgi.json` 이 세 기능을 모두 쓴 참고 레시피입니다(필름룩 + 모션 4종 + 비트싱크, 44초).
+```bash
+python3 scripts/subtitle_qa.py out.srt                 # 종료코드 0=통과 1=반려
+python3 scripts/subtitle_qa.py out.srt --max-chars 38 --json qa.json
+python3 tests/verify_subtitle_qa.py                    # 규칙별 자체 검증 10항목
+
+# 빌드에 붙여 쓰기 (기본 경고, --qa-strict 면 빌드 실패)
+python3 scripts/build_cinema_kinetic.py --spec ... --out ... \
+  --export-srt out.srt --qa-strict
+```
+
+- `--no-qa-srt` 로 QA 생략, `--qa-max-chars N` 으로 R3 기준 조정.
+- 구형 Windows 메모장에서 첫 글자가 깨질 때만 `--srt-bom`(BOM 있음) — 그러면 R7에서 반려된다는 점을 감수한다.
+- 낭독이 길어 2줄을 넘으면 **문장을 나누는 것**이 답이다(자막을 줄이거나 narration 을 쪼갠다). QA는 그 사실을 알려 줄 뿐, 글자를 버리지 않는다.
+
+## 9:16 Split-Screen Reels (v2.2 · 2026-12-08)
+
+어젯밤·오늘 만든 리캡·홍보 릴스(성과 리캡 26초 · MCP 3종 홍보)를 한 장의 스펙 JSON 으로 다시 만든다.
+
+- **상단** — 16:9 하이라이트 카드: 컷마다 켄번즈(1.0→1.055) · 블러 글로우 · 둥근 마스크, 컷 경계는 비트에 맞춤
+- **하단** — 캡컷 스타일 타임라인 UI: 룰러 · V1 썸네일 3분할 · A1 파형 · BEAT 0.5초 격자(+온셋 밝은 눈금) · 재생헤드 고정 · READY 인포바
+- **오디오** — `loudnorm` **2패스(linear)** 로 **-16 LUFS**(TP -1.5, LRA 11) 정규화 후 실측값을 화면·리포트에 기록. BGM 이 짧으면 `apad` 로 늘려 영상이 잘리지 않는다
+- **검수** — `review/contact_sheet.png` 에 **6~9컷**을 캡션과 함께 자동 생성(사람이 5초에 훑는 검수용)
+- **리포트** — `<out>.json` 에 해상도·길이·fps·BPM·온셋 수·실측 LUFS·검수시트 경로
+
+```bash
+# 실제 릴스(스펙 예시: presets/recap-916.json, assets-root=/workspace)
+python3 scripts/reels_split916.py --spec presets/recap-916.json --assets-root /workspace \
+  --out ../deliverables/reels916-harness-20261208/recap-916-v1.mp4
+
+# 빠른 확인 — 영상 없이 검수시트만 / 270×480 미리보기 / 특정 시각 스틸
+python3 scripts/reels_split916.py --spec spec.json --dry-run
+python3 scripts/reels_split916.py --spec spec.json --scale 0.25 --out preview.mp4
+python3 scripts/reels_split916.py --spec spec.json --stills 1.5,6.0,24.0
+
+python3 tests/verify_reels_split916.py        # 합성 자산으로 구조·길이·음량·검수시트·리포트 21항목
+```
+
+스펙 필드: `width`·`height`·`fps`·`clip_sec`·`preroll`·`outro_sec`·`target_lufs`·`review_cuts`·`brand{kicker,title,subtitle,accent,accent2,footer_left,footer_right}`·`outro{title,subtitle,stat,url,closing}`·`bgm`·`clips[{image,title,sub,label,tag}]`·`beat{bpm}`.
 
 ## Quick Usage
 
 ```bash
-python3 -m pip install -r skills/cinema-kinetic-video/requirements.txt   # edge-tts, Pillow, numpy (+ ffmpeg 별도)
+python3 -m pip install -r requirements.txt   # edge-tts, Pillow, numpy (+ ffmpeg, librosa optional)
 
-# 렌더: 스펙의 상대 경로(clips·bgm)는 --assets-root 기준으로 찾는다
-python3 skills/cinema-kinetic-video/scripts/build_cinema_kinetic.py \
-  --spec skills/cinema-kinetic-video/presets/fiu-25th.json \
-  --assets-root . --out output_cinema.mp4
+python3 scripts/build_cinema_kinetic.py --spec presets/song-changgi.json \
+  --assets-root /workspace --beat-sync --export-srt /workspace/downloads/out.srt \
+  --out /workspace/downloads/out.mp4
 
-# 비트싱크까지: 카드 컷을 BGM 온셋에 맞추고 자막도 뽑는다
-python3 skills/cinema-kinetic-video/scripts/build_cinema_kinetic.py \
-  --spec skills/cinema-kinetic-video/presets/song-changgi.json \
-  --assets-root . --beat-sync --export-srt output_cinema.srt --out output_cinema.mp4
-
-# 검증: ffprobe 6항목(스트림·해상도·코덱·길이) · 비트 검출기 자가 검증
-python3 skills/cinema-kinetic-video/tests/verify_cinema_kinetic.py \
-  --video output_cinema.mp4 --spec skills/cinema-kinetic-video/presets/fiu-25th.json
-python3 skills/cinema-kinetic-video/scripts/beat_snap.py --self-test
+python3 tests/verify_cinema_kinetic.py --video /workspace/downloads/out.mp4 --spec presets/song-changgi.json
+python3 tests/verify_subtitle_qa.py
+python3 scripts/beat_snap.py --self-test
 ```
 
-- **폰트**: `skills/cinema-kinetic-video/fonts/` 에 `NotoSansKR-700.ttf`·`NotoSansKR-500.ttf` 를 두거나 `CINEMA_KINETIC_FONT_BOLD` / `CINEMA_KINETIC_FONT_REGULAR` 환경변수로 지정한다. 없으면 OS 기본 한글 폰트(리눅스 Noto/Nanum, macOS AppleSDGothicNeo, Windows 맑은 고딕)를 찾는다.
-- **원본 소재**: `presets/fiu-25th.json` 은 실제 방송용으로 쓴 최종 레시피(51초)다. `path` 들은 원본 B-roll·BGM 이름이므로 같은 이름으로 `--assets-root` 아래에 두거나 `path` 를 바꾼다.
-- **librosa는 선택**: 설치하면 정밀 온셋 검출, 없으면 numpy+ffmpeg 폴백으로 같은 `--beat-sync` 가 동작한다.
+## Spec fields
 
-## Storyboard spec (핵심 필드)
+`total_duration` · `look` · `opening_clips`/`mid_clips`/`closing_clips` (`{path, ss, dur, vf?}`) · `overlay_window` (`{start, duration}`) ·
+`cards` (`{start, end, pill, top_label, main_text, main_size, main_color, count_from, count_to, count_fmt, count_sec, sub_label, sub_color, motion}` — start/end are overlay-relative seconds) ·
+`narrations` (`{at, narration}`) · `voice` · `bgm`.
 
-| 필드 | 의미 |
-|---|---|
-| `total_duration` | 완성 길이(초) — 검증 스크립트가 ±0.5초로 대조 |
-| `look` | 필름룩 프리셋 이름(선택, 기본 `cinematic-navy`) |
-| `opening_clips` / `mid_clips` / `closing_clips` | `{path, ss, dur, vf?}` — 무음 B-roll. `mid_clips` 위에 숫자 오버레이가 얹힌다 |
-| `overlay_window` | `{start, duration}` — 숫자 패널이 켜지는 구간 |
-| `cards` | `{start, end, pill, top_label, main_text, main_size, main_color, count_from, count_to, count_fmt, count_sec, sub_label, sub_color, motion}` — `start`/`end` 는 오버레이 시작 기준 상대 초 |
-| `narrations` | `{at, narration}` — `at` 초에 한국어 낭독(edge-tts) |
-| `voice` / `bgm` | 낭독 음성 / 배경음악 경로 |
+## Synced copies
 
-**새 영상 만드는 법**: 스펙을 복사해 `title` · `cards` · `narrations` · `total_duration` 만 갈아 끼우면 된다.
-연간 일정 안내라면 `cards` 를 월별 항목(제목·핵심 수치)으로 바꾸고 `video_maker.py` 의 클립을 `mid_clips` 로 넣으면 같은 톤의 브리핑 영상이 된다.
-
-## CI
-
-`skills/cinema-kinetic-video/ci/verify-cinema-kinetic.yml` — `.github/workflows/` 로 복사하면 이 키트·스펙이 바뀐 push/PR에서
-스크립트 문법 + `beat_snap --self-test` + ffprobe 6항목을 검사한다
-(GitHub App 연결에 `Workflows` 쓰기 권한이 없으면 그 파일만 푸시가 거부되니 저장소 화면에서 직접 추가).
+The same v2.2 kit lives in `changgi/kofiu-ai-lecture-2026` (`tools/cinema-kinetic-harness/`) and
+`changgi/schedule-video-maker` (`skills/cinema-kinetic-video/`); keep the three copies byte-identical
+(scripts·tests·presets·SKILL.md·README.md). Each copy keeps its own `requirements.txt` and `ci/`
+template, updated together when the kit changes.

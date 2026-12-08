@@ -36,9 +36,14 @@ jobs:
           python3 -m py_compile skills/cinema-kinetic-video/scripts/build_cinema_kinetic.py
           python3 -m py_compile skills/cinema-kinetic-video/scripts/beat_snap.py
           python3 -m py_compile skills/cinema-kinetic-video/scripts/srt_export.py
+          python3 -m py_compile skills/cinema-kinetic-video/scripts/subtitle_qa.py
+          python3 -m py_compile skills/cinema-kinetic-video/scripts/reels_split916.py
 
       - name: beat_snap 자가 검증 (클릭 트랙 → 온셋·스냅)
         run: python3 skills/cinema-kinetic-video/scripts/beat_snap.py --self-test | tee beat.log
+
+      - name: 자막 QA R1~R7 자체 검증 (규칙별 위반 탐지 10항목)
+        run: python3 skills/cinema-kinetic-video/tests/verify_subtitle_qa.py | tee qa.log
 
       - name: 스펙 JSON 필수 필드 검사
         run: |
@@ -47,7 +52,9 @@ jobs:
           bad = 0
           for f in sorted(glob.glob('skills/cinema-kinetic-video/presets/*.json')):
               d = json.load(open(f, encoding='utf-8'))
-              ok = bool(d.get('cards')) and bool(d.get('narrations')) and d.get('total_duration', 0) > 0 and all('start' in c and 'end' in c and 'main_text' in c for c in d['cards'])
+              cinematic = bool(d.get('cards')) and bool(d.get('narrations')) and d.get('total_duration', 0) > 0 and all('start' in c and 'end' in c and 'main_text' in c for c in d['cards'])
+              reels = bool(d.get('clips')) and bool(d.get('brand')) and d.get('target_lufs') is not None and d.get('width') == 1080
+              ok = cinematic or reels   # 16:9 시네마 키네틱 또는 9:16 리캡 릴스(v2.2)
               print(('OK   ' if ok else 'FAIL ') + f)
               bad += 0 if ok else 1
           sys.exit(1 if bad else 0)
@@ -70,6 +77,7 @@ jobs:
             echo "### cinema-kinetic verify"
             echo '```'
             cat beat.log 2>/dev/null || true
+            cat qa.log 2>/dev/null || true
             cat spec.log 2>/dev/null || true
             cat verify.log 2>/dev/null || true
             echo '```'
