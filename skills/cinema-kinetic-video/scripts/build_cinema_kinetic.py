@@ -303,7 +303,10 @@ def main():
         n_open = len(spec["opening_clips"])
         n_mid = len(spec["mid_clips"])
         ov_idx = n_open + n_mid
-        vo_start_idx = ov_idx + 1
+        # 입력 순서: [오프닝…][미드…][오버레이 PNG][클로징…][낭독…][BGM]
+        # 클로징 클립이 있으면 낭독 입력 번호가 그만큼 밀린다(v2.2 수정 — 이전에는 [n:a]가 클로징 영상의
+        # 오디오를 가리켜 'Stream specifier :a matches no streams' 로 렌더가 실패했다).
+        vo_start_idx = ov_idx + 1 + len(spec["closing_clips"])
         bgm_idx = vo_start_idx + len(vo_paths)
         look_vf = LOOK_FILTERS.get(spec.get("look", "cinematic-navy"), "")
         look_suffix = ("," + look_vf) if look_vf else ""

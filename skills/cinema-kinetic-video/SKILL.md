@@ -73,6 +73,13 @@ python3 tests/verify_reels_split916.py        # 합성 자산으로 구조·길�
 
 스펙 필드: `width`·`height`·`fps`·`clip_sec`·`preroll`·`outro_sec`·`target_lufs`·`review_cuts`·`brand{kicker,title,subtitle,accent,accent2,footer_left,footer_right}`·`outro{title,subtitle,stat,url,closing}`·`bgm`·`clips[{image,title,sub,label,tag}]`·`beat{bpm}`.
 
+## v2.2 수정 — 클로징 클립이 있을 때 렌더 실패
+
+`closing_clips` 가 있으면 낭독 오디오 입력 번호가 클로징 클립 수만큼 밀리는데, 이전 코드는
+`vo_start_idx = ov_idx + 1` 로 고정해 두어 `Stream specifier ':a' matches no streams` 로 렌더가
+실패했다. `vo_start_idx = ov_idx + 1 + len(closing_clips)` 로 고쳤다(2026-12-08, 실측 빌드로 확인).
+스펙 필드 순서가 바뀌면 이 계산도 함께 본다.
+
 ## Quick Usage
 
 ```bash
