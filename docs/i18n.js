@@ -271,7 +271,7 @@
     box.className = 'ls';
     box.setAttribute('data-ink', ds.ink || 'dark');
     box.setAttribute('role', 'group');
-    box.setAttribute('aria-label', 'Language / 언어');
+    box.setAttribute('aria-label', isEN ? 'Language' : 'Language / 언어');
     box.innerHTML =
       '<span class="ls-d">' +
       '<a href="' + esc(hrefFor('ko')) + '" lang="ko" hreflang="ko"' + (isEN ? '' : ' aria-current="true"') + '>KO</a>' +
@@ -279,7 +279,7 @@
       '<a href="' + esc(hrefFor('en')) + '" lang="en" hreflang="en"' + (isEN ? ' aria-current="true"' : '') + '>EN</a>' +
       '</span>' +
       '<a class="ls-m" href="' + esc(hrefFor(isEN ? 'ko' : 'en')) + '" lang="' + (isEN ? 'ko' : 'en') + '"' +
-      ' hreflang="' + (isEN ? 'ko' : 'en') + '" aria-label="' + (isEN ? '한국어로 보기' : 'View in English') + '">' +
+      ' hreflang="' + (isEN ? 'ko' : 'en') + '" aria-label="' + (isEN ? 'View in Korean' : 'View in English') + '">' +
       (isEN ? 'KO' : 'EN') + '</a>';
 
     var host = null;
