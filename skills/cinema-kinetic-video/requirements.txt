@@ -1,4 +1,4 @@
-# cinema-kinetic-video v2.2 — 렌더 의존성 (ffmpeg/ffprobe 별도 설치)
+# cinema-kinetic-video v2.3 — 렌더 의존성 (ffmpeg/ffprobe 별도 설치)
 edge-tts>=6.1.9
 Pillow>=10.0.0
 numpy>=1.24            # beat_snap.py 필수(온셋 검출·numpy+ffmpeg 폴백)
